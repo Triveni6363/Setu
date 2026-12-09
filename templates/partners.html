@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block page_heading %}Channel Partner Locator{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+
+{% block content %}
+<div class="setu-card p-4 mb-4">
+  <h1 class="h4 fw-bold mb-1">Channel Partner Locator — Bagalkote District, Karnataka</h1>
+  <div class="alert alert-warning py-2 px-3 small my-3">
+    <strong>Demonstration Dataset Notice:</strong> Curated sample locations for Bagalkote district with placeholder demonstration phone numbers until officially verified channel partner details are connected.
+  </div>
+
+  <form method="GET" class="row g-2">
+    <div class="col-md-5">
+      <select name="taluk" class="form-select">
+        <option value="All">All Taluks</option>
+        {% for t in taluks %}
+          <option value="{{ t }}" {% if selected_taluk == t %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-5">
+      <select name="partner_type" class="form-select">
+        <option value="All">All Partner Types</option>
+        {% for pt in partner_types %}
+          <option value="{{ pt }}" {% if selected_type == pt %}selected{% endif %}>{{ pt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-setu-primary w-100">Filter</button>
+    </div>
+  </form>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="setu-card overflow-hidden">
+      <div id="bagalkoteMap" style="height: 460px; width: 100%;"></div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="setu-card p-3" style="max-height: 460px; overflow-y: auto;">
+      <h2 class="h6 fw-bold mb-3">Locations ({{ partners|length }})</h2>
+      {% for p in partners %}
+        <div class="py-2 border-top small">
+          <div class="fw-bold">{{ p.partner_name }}</div>
+          <div style="color: #0D9488;">{{ p.partner_type }} · {{ p.taluk }}</div>
+          <div class="text-muted">{{ p.address }}</div>
+          <div class="font-mono-num text-muted">{{ p.contact_phone }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const partnersData = {{ partners | tojson }};
+  const map = L.map('bagalkoteMap').setView([16.185, 75.67], 9);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 18
+  }).addTo(map);
+
+  partnersData.forEach((p) => {
+    const marker = L.marker([p.latitude, p.longitude]).addTo(map);
+    const popupEl = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = p.partner_name;
+    const meta = document.createElement('div');
+    meta.textContent = p.partner_type + ' — ' + p.taluk;
+    const addr = document.createElement('div');
+    addr.textContent = p.address;
+    const phone = document.createElement('div');
+    phone.textContent = p.contact_phone;
+    popupEl.append(title, meta, addr, phone);
+    marker.bindPopup(popupEl);
+  });
+</script>
+{% endblock %}

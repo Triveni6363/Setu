@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block page_heading %}Home{% endblock %}
+
+{% block content %}
+<div class="setu-card p-4 p-lg-5 mb-4">
+  <div class="small fw-semibold mb-2" style="color: #0D9488;">
+    SETU Financial Assistance Portal · Bagalkote District, Karnataka
+  </div>
+  <h1 class="fw-bold mb-3">Discover verified government financial schemes matched to your profile</h1>
+  <p class="text-muted mb-4" style="max-width: 740px;">
+    Browse central and Karnataka state financial schemes—including MUDRA, PMEGP, Stand-Up India,
+    PM Vishwakarma, PM SVANidhi, CGTMSE, NSFDC, NBCFDC, NSTFDC, NDFDC, NMDFC, NSKFDC, and Karnataka
+    Udyogini—with rule-based eligibility checks, RAG assistance, EMI estimation, and Bagalkote channel partner maps.
+  </p>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('schemes') }}" class="btn btn-setu-primary">Browse All {{ total_schemes }} Schemes</a>
+    <a href="{{ url_for('eligibility') }}" class="btn btn-setu-teal">Check Eligibility</a>
+    <a href="{{ url_for('partners') }}" class="btn btn-outline-secondary">Bagalkote Partner Map ({{ partners_count }})</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  {% for s in featured_schemes %}
+  <div class="col-md-6 col-lg-4">
+    <div class="setu-card p-4 h-100 d-flex flex-column justify-content-between">
+      <div>
+        <div class="small text-muted mb-1">
+          <span class="font-mono-num">{{ s.scheme_code }}</span> · <strong>{{ s.verification }}</strong>
+        </div>
+        <h2 class="h6 fw-bold mb-1">{{ s.scheme_name }}</h2>
+        <div class="small mb-2" style="color: #0D9488;">{{ s.agency }}</div>
+        <p class="small text-muted">{{ s.description[:130] }}...</p>
+      </div>
+      <div class="pt-3 border-top d-flex justify-content-between align-items-center small">
+        <span class="fw-semibold font-mono-num">Max: {{ s.max_loan|inr }}</span>
+        <a href="{{ url_for('scheme_detail', scheme_code=s.scheme_code) }}" class="fw-semibold text-decoration-none">Details</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

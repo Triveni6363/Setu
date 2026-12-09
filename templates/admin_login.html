@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Admin Portal Sign In — SETU{% endblock %}
+{% block page_heading %}Administrator Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-3">
+  <div class="col-lg-6">
+    <div class="card border shadow-sm">
+      <div class="card-body p-4">
+        <p class="small fw-semibold text-teal mb-1">SETU Governance &amp; Verification Console</p>
+        <h1 class="h4 fw-bold mb-2">
+          {% if admin_state.source == 'unclaimed' %}
+            Initialize Administrator Account
+          {% else %}
+            Administrator Sign In
+          {% endif %}
+        </h1>
+        <p class="small text-muted mb-4">
+          {% if admin_state.source == 'unclaimed' %}
+            Set your private administrator password once to claim the SETU Admin Portal. Once initialized, setup locks automatically.
+          {% else %}
+            Sign in with administrator credentials to verify schemes, add new government programmes, onboard verified channel partners, and view platform usage.
+          {% endif %}
+        </p>
+
+        <form method="POST" action="{{ url_for('admin_login') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          {% if admin_state.source == 'unclaimed' %}
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Administrator Full Name</label>
+              <input type="text" name="full_name" class="form-control" value="SETU District Administrator" required />
+            </div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Administrator Email</label>
+            <input type="email" name="email" class="form-control" value="{{ admin_state.admin_email }}" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Administrator Password</label>
+            <input type="password" name="password" class="form-control" minlength="8" required />
+          </div>
+
+          {% if admin_state.source == 'unclaimed' %}
+            <div class="mb-4">
+              <label class="form-label small fw-semibold">Confirm Password</label>
+              <input type="password" name="confirm_password" class="form-control" minlength="8" required />
+            </div>
+            <button type="submit" class="btn btn-setu-primary w-100">Claim Admin Access &amp; Sign In</button>
+          {% else %}
+            <button type="submit" class="btn btn-dark w-100">Sign In to Admin Portal</button>
+          {% endif %}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

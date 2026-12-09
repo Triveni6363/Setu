@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}SETU — Government Financial Scheme Recommender{% endblock %}</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    {% block head_extra %}{% endblock %}
+  </head>
+  <body>
+    <div class="d-flex">
+      <!-- Dark Navy Blue Sidebar -->
+      <aside class="setu-sidebar d-none d-lg-flex flex-column p-3 flex-shrink-0">
+        <a href="{{ url_for('home') }}" class="text-white text-decoration-none fs-4 fw-bold px-2 py-2 border-bottom border-secondary mb-3">
+          SETU
+        </a>
+        <nav class="d-flex flex-column gap-1 flex-grow-1">
+          <a class="setu-nav-link {% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+          <a class="setu-nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a class="setu-nav-link {% if request.endpoint == 'profile' %}active{% endif %}" href="{{ url_for('profile') }}">My Profile</a>
+          <a class="setu-nav-link {% if request.endpoint in ['schemes', 'scheme_detail'] %}active{% endif %}" href="{{ url_for('schemes') }}">Scheme Directory</a>
+          <a class="setu-nav-link {% if request.endpoint == 'eligibility' %}active{% endif %}" href="{{ url_for('eligibility') }}">Eligibility Checker</a>
+          <a class="setu-nav-link {% if request.endpoint == 'recommendations' %}active{% endif %}" href="{{ url_for('recommendations') }}">AI Recommender</a>
+          <a class="setu-nav-link {% if request.endpoint == 'assistant' %}active{% endif %}" href="{{ url_for('assistant') }}">Scheme Assistant</a>
+          <a class="setu-nav-link {% if request.endpoint == 'emi' %}active{% endif %}" href="{{ url_for('emi') }}">EMI Calculator</a>
+          <a class="setu-nav-link {% if request.endpoint == 'partners' %}active{% endif %}" href="{{ url_for('partners') }}">Partner Locator</a>
+          <a class="setu-nav-link {% if request.endpoint in ['admin_dashboard', 'admin_login'] %}active{% endif %}" href="{{ url_for('admin_dashboard' if session.get('role') == 'admin' else 'admin_login') }}">Admin Portal</a>
+        </nav>
+
+        <div class="pt-3 border-top border-secondary">
+          {% if session.get('user_id') %}
+            <div class="small text-white fw-semibold text-truncate">{{ session.get('full_name') }}</div>
+            <div class="small text-secondary text-truncate mb-2">{{ session.get('email') }}</div>
+            <form method="POST" action="{{ url_for('logout') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button type="submit" class="btn btn-sm btn-outline-light w-100">Sign Out</button>
+            </form>
+          {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-sm btn-setu-primary w-100">Sign In / Register</a>
+          {% endif %}
+        </div>
+      </aside>
+
+      <!-- Main Content Column -->
+      <div class="flex-grow-1 d-flex flex-column min-vh-100">
+        <header class="bg-white border-bottom px-4 py-3 d-flex align-items-center justify-content-between">
+          <div class="fw-semibold text-dark">
+            SETU <span class="text-muted mx-1">/</span> {% block page_heading %}Portal{% endblock %}
+          </div>
+          <div class="d-flex gap-2">
+            {% if not session.get('user_id') %}
+              <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline-secondary">Sign In</a>
+              <a href="{{ url_for('register') }}" class="btn btn-sm btn-setu-primary">Create Account</a>
+            {% else %}
+              <a href="{{ url_for('assistant') }}" class="btn btn-sm btn-setu-teal">Ask Scheme Assistant</a>
+            {% endif %}
+          </div>
+        </header>
+
+        <main class="container-xl py-4 px-4 flex-grow-1">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, msg in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                  {{ msg }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          {% block content %}{% endblock %}
+        </main>
+
+        <footer class="bg-white border-top py-3 px-4 small text-muted d-flex justify-content-between flex-wrap gap-2">
+          <span>SETU — AI-Assisted Government Financial Scheme Recommender &amp; Channel Partner Locator</span>
+          <span>Bagalkote District, Karnataka · Verify final terms on official agency portals</span>
+        </footer>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

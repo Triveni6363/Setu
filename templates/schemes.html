@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block page_heading %}Scheme Directory{% endblock %}
+
+{% block content %}
+<div class="setu-card p-4 mb-4">
+  <h1 class="h4 fw-bold mb-1">Government Financial Schemes Directory</h1>
+  <p class="small text-muted mb-3">
+    Search by name, agency, or category. Schemes marked <strong class="text-danger">Needs Check</strong> are not confirmed as current — verify on official source links.
+  </p>
+
+  <form method="GET" class="row g-2 mb-3">
+    <div class="col-md-7">
+      <input name="q" type="text" class="form-control" placeholder="Search scheme name, agency, or category..." value="{{ q }}" />
+    </div>
+    <div class="col-md-3">
+      <select name="verification" class="form-select">
+        <option value="All" {% if verification == 'All' %}selected{% endif %}>All Verification Labels</option>
+        <option value="Official" {% if verification == 'Official' %}selected{% endif %}>Official</option>
+        <option value="Secondary" {% if verification == 'Secondary' %}selected{% endif %}>Secondary</option>
+        <option value="Needs Check" {% if verification == 'Needs Check' %}selected{% endif %}>Needs Check</option>
+      </select>
+    </div>
+    <input type="hidden" name="filter" value="{{ active_filter }}" />
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-setu-primary w-100">Search</button>
+    </div>
+  </form>
+
+  <div class="d-flex flex-wrap gap-1">
+    {% for f in filters %}
+      <a href="{{ url_for('schemes', q=q, filter=f, verification=verification) }}"
+         class="btn btn-sm {% if active_filter == f %}btn-dark{% else %}btn-light{% endif %}">
+        {{ f }}
+      </a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="row g-3">
+  {% for s in schemes %}
+  <div class="col-lg-6">
+    <div class="setu-card p-4 h-100 d-flex flex-column justify-content-between">
+      <div>
+        <div class="small text-muted mb-1">
+          <span class="font-mono-num">{{ s.scheme_code }}</span> · {{ s.level }} ·
+          <strong class="{% if s.verification == 'Official' %}text-success{% elif s.verification == 'Secondary' %}text-warning{% else %}text-danger{% endif %}">
+            {{ s.verification }}
+          </strong>
+        </div>
+        <h2 class="h6 fw-bold mb-1">{{ s.scheme_name }}</h2>
+        <div class="small mb-2" style="color: #0D9488;">{{ s.agency }}</div>
+        <p class="small text-muted">{{ s.description }}</p>
+        {% if s.verification == 'Needs Check' %}
+          <div class="alert alert-danger py-2 px-3 small mb-2">
+            Needs Check: Verify current eligibility and intake dates via official source link.
+          </div>
+        {% endif %}
+        <div class="row g-2 pt-2 border-top small">
+          <div class="col-6"><span class="text-muted d-block">Max Loan</span><strong class="font-mono-num">{{ s.max_loan|inr }}</strong></div>
+          <div class="col-6"><span class="text-muted d-block">Max Family Income</span><strong class="font-mono-num">{{ s.max_family_income|inr if s.max_family_income else 'No ceiling' }}</strong></div>
+        </div>
+      </div>
+      <div class="pt-3 mt-3 border-top d-flex justify-content-between small">
+        <a href="{{ url_for('scheme_detail', scheme_code=s.scheme_code) }}" class="fw-semibold text-decoration-none">View Full Details</a>
+        {% if s.sources and s.sources[0].url.startswith(('http://', 'https://')) %}
+          <a href="{{ s.sources[0].url }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none" style="color: #0D9488;">Official Source</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12">
+    <div class="setu-card p-5 text-center text-muted">No schemes match your search criteria.</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

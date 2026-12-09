@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="setu-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div>
+    <h1 class="h4 fw-bold mb-1">Welcome, {{ session.get('full_name') }}</h1>
+    <div class="small text-muted">
+      Profile Status:
+      {% if profile_complete %}
+        <strong class="text-success">Complete</strong>
+      {% else %}
+        <strong class="text-warning">Incomplete — Please complete your profile</strong>
+      {% endif %}
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('profile') }}" class="btn btn-sm btn-outline-secondary">My Profile</a>
+    <a href="{{ url_for('recommendations') }}" class="btn btn-sm btn-setu-primary">AI Recommender</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3">
+    <div class="setu-card p-3">
+      <div class="small text-muted">Total Schemes Available</div>
+      <div class="fs-3 fw-bold font-mono-num">{{ total_schemes }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="setu-card p-3">
+      <div class="small text-muted">Eligible Schemes</div>
+      <div class="fs-3 fw-bold text-success font-mono-num">{{ eligible_count }}</div>
+      <div class="small text-muted">+ {{ potentially_count }} potentially eligible</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="setu-card p-3">
+      <div class="small text-muted">Saved Recommendations</div>
+      <div class="fs-3 fw-bold font-mono-num" style="color: #1B4FD8;">{{ rec_count }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="setu-card p-3">
+      <div class="small text-muted">Bagalkote Partner Desks</div>
+      <div class="fs-3 fw-bold font-mono-num" style="color: #0D9488;">{{ partners_count }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="setu-card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 fw-bold mb-0">Top Eligible Schemes</h2>
+        <a href="{{ url_for('eligibility') }}" class="small">Full report</a>
+      </div>
+      {% if top_eligible %}
+        {% for item in top_eligible %}
+          <div class="py-3 border-top d-flex justify-content-between align-items-center gap-2">
+            <div>
+              <a href="{{ url_for('scheme_detail', scheme_code=item.scheme.scheme_code) }}" class="fw-semibold text-decoration-none text-dark">
+                {{ item.scheme.scheme_name }}
+              </a>
+              <div class="small text-muted">{{ item.scheme.agency }} · {{ item.scheme.verification }}</div>
+            </div>
+            <div class="small fw-semibold font-mono-num text-nowrap">{{ item.scheme.max_loan|inr }}</div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="small text-muted mb-0">Complete your profile to calculate eligible schemes.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="setu-card p-4">
+      <h2 class="h6 fw-bold mb-3">Recent Activity</h2>
+      {% if activities %}
+        {% for a in activities %}
+          <div class="py-2 border-top small">
+            <div>{{ a.summary }}</div>
+            <div class="text-muted font-mono-num">{{ a.created_at }}</div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="small text-muted mb-0">No recent activity logged yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

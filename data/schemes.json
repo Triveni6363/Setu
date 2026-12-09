@@ -1,0 +1,653 @@
+[
+  {
+    "scheme_code": "PMMY-MUDRA",
+    "scheme_name": "Pradhan Mantri MUDRA Yojana (PMMY)",
+    "agency": "MUDRA / Ministry of Finance, Government of India",
+    "level": "Central",
+    "state": null,
+    "description": "Collateral-free institutional credit for non-corporate, non-farm small and micro enterprises across manufacturing, trading, services, and allied agricultural activities through Shishu, Kishore, Tarun, and Tarun Plus categories.",
+    "scheme_types": ["Business loans", "Microfinance schemes"],
+    "eligible_categories": ["General", "OBC", "SC", "ST", "EWS", "Minority", "Women", "Artisan", "Street Vendors"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": null,
+    "min_loan": 10000,
+    "max_loan": 2000000,
+    "interest": "As per lending institution MCLR/EBLR norms (typically market-linked; no fixed statutory cap)",
+    "repayment": "Up to 5 years (60 months) depending on lender and loan category",
+    "benefits": [
+      "Collateral-free business loans across Shishu (up to ₹50,000), Kishore (₹50,001 to ₹5 lakh), Tarun (₹5 lakh to ₹10 lakh), and Tarun Plus (₹10 lakh to ₹20 lakh for previous Tarun borrowers with good repayment record).",
+      "Accessible through public sector banks, private banks, RRBs, Small Finance Banks, MFIs, and NBFCs.",
+      "Credit guarantee support through CGFMU reduces collateral barrier for micro-entrepreneurs."
+    ],
+    "eligibility_requirements": [
+      "Indian citizen aged 18 years or above with a viable non-farm income-generating business plan.",
+      "Enterprise must be a non-corporate micro or small unit in manufacturing, trading, services, or allied agriculture.",
+      "Applicant should not have defaulted with any bank or financial institution.",
+      "Tarun Plus (above ₹10 lakh up to ₹20 lakh) requires prior successful repayment of a Tarun loan."
+    ],
+    "documents": [
+      "Identity proof (Aadhaar Card / PAN Card / Voter ID)",
+      "Address proof of applicant and business premises",
+      "Business registration / Udyam certificate (if available)",
+      "Quotations for machinery/equipment or working capital estimate",
+      "Last 6 months bank statement (where applicable)",
+      "Passport-size photographs"
+    ],
+    "available_through_private_lenders": true,
+    "verification": "Official",
+    "sources": [
+      {
+        "label": "MUDRA Official Portal",
+        "url": "https://www.mudra.org.in/"
+      },
+      {
+        "label": "JanSamarth National Credit Portal",
+        "url": "https://www.jansamarth.in/"
+      }
+    ],
+    "notes": "Tarun Plus limit enhanced to ₹20 lakh in Union Budget 2024-25 notifications for borrowers who have previously availed and repaid Tarun category loans. Final interest rate and sanction depend on the lending institution.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "PMEGP-KVIC",
+    "scheme_name": "Prime Minister's Employment Generation Programme (PMEGP)",
+    "agency": "Khadi and Village Industries Commission (KVIC) / Ministry of MSME",
+    "level": "Central",
+    "state": null,
+    "description": "Credit-linked subsidy programme for setting up new micro-enterprises in manufacturing and service sectors, administered through KVIC, KVIB, and District Industries Centres (DIC).",
+    "scheme_types": ["Business loans"],
+    "eligible_categories": ["General", "OBC", "SC", "ST", "EWS", "Minority", "Women", "Persons with Disabilities", "Artisan"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": null,
+    "min_loan": 50000,
+    "max_loan": 5000000,
+    "interest": "Normal bank lending rate applicable on loan component (margin money subsidy of 15% to 35% reduces net debt burden)",
+    "repayment": "3 to 7 years (36 to 84 months) after initial moratorium as fixed by bank",
+    "benefits": [
+      "Margin money subsidy of 15% (urban) / 25% (rural) for General category and 25% (urban) / 35% (rural) for Special Category (SC, ST, OBC, Minorities, Women, PwD, Ex-servicemen).",
+      "Maximum project cost up to ₹50 lakh for manufacturing sector and ₹20 lakh for business/service sector.",
+      "Beneficiary contribution is 10% for General category and 5% for Special Category."
+    ],
+    "eligibility_requirements": [
+      "Individual aged 18 years or above; no upper income ceiling.",
+      "At least 8th standard pass required for projects costing above ₹10 lakh in manufacturing or above ₹5 lakh in business/service sector.",
+      "Only new projects are eligible for first-time PMEGP margin money subsidy.",
+      "Existing units that already availed government subsidy under PMEGP/REGP/PMRY are not eligible for first-loan subsidy."
+    ],
+    "documents": [
+      "Aadhaar Card and PAN Card",
+      "Project report / Detailed Project Report (DPR)",
+      "Educational qualification certificate (8th pass or above if applicable)",
+      "Caste / Special Category / Rural Area certificate (for higher subsidy)",
+      "EDP (Entrepreneurship Development Programme) training completion (before disbursement)"
+    ],
+    "available_through_private_lenders": true,
+    "verification": "Official",
+    "sources": [
+      {
+        "label": "KVIC PMEGP Online Portal",
+        "url": "https://www.kviconline.gov.in/pmegpeportal/"
+      },
+      {
+        "label": "Ministry of MSME — PMEGP",
+        "url": "https://msme.gov.in/"
+      }
+    ],
+    "notes": "Subsidy is kept in a Term Deposit Receipt (TDR) lock-in for 3 years and adjusted against the loan after physical verification of the functioning enterprise.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "STANDUP-INDIA",
+    "scheme_name": "Stand-Up India Scheme",
+    "agency": "SIDBI / Department of Financial Services, Ministry of Finance",
+    "level": "Central",
+    "state": null,
+    "description": "Facilitates bank loans between ₹10 lakh and ₹1 crore to at least one SC/ST borrower and at least one woman borrower per bank branch for setting up a greenfield enterprise in manufacturing, services, trading, or agri-allied sectors.",
+    "scheme_types": ["Business loans"],
+    "eligible_categories": ["SC", "ST", "Women"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": null,
+    "min_loan": 1000000,
+    "max_loan": 10000000,
+    "interest": "Lowest applicable bank rate for the rating category, not exceeding Base Rate/MCLR + 3% + tenor premium",
+    "repayment": "Up to 7 years (84 months) with maximum moratorium period of 18 months",
+    "benefits": [
+      "Composite loan (term loan + working capital) ranging from ₹10 lakh to ₹1 crore covering up to 85% of project cost.",
+      "Dedicated credit guarantee facility (CGFSI) reduces need for third-party collateral.",
+      "Handholding support through Stand-Up Mitra portal and District Lead Bank Managers."
+    ],
+    "eligibility_requirements": [
+      "Applicant must belong to Scheduled Caste (SC), Scheduled Tribe (ST), OR be a Woman entrepreneur aged 18 years or above.",
+      "Enterprise must be a Greenfield (first-time venture) in manufacturing, services, trading, or activities allied to agriculture.",
+      "For non-individual enterprises, at least 51% of shareholding and controlling stake must be held by an SC/ST or Woman entrepreneur.",
+      "Borrower should not be in default to any bank or financial institution."
+    ],
+    "documents": [
+      "Identity and residence proof (Aadhaar / PAN / Voter ID)",
+      "SC/ST caste certificate (if applying under SC/ST category)",
+      "Detailed business plan / project report",
+      "Proof of business constitution (Proprietorship / Partnership / Company deed)",
+      "Quotations for machinery/assets and lease/ownership proof of premises"
+    ],
+    "available_through_private_lenders": true,
+    "verification": "Official",
+    "sources": [
+      {
+        "label": "Stand-Up Mitra Official Portal",
+        "url": "https://www.standupmitra.in/"
+      },
+      {
+        "label": "DFS Stand-Up India Overview",
+        "url": "https://financialservices.gov.in/"
+      }
+    ],
+    "notes": "Eligible if applicant is SC, ST, OR Female (any category). Margin money requirement is up to 15%, which can be converged with eligible central/state subsidy schemes subject to minimum 10% borrower contribution.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "PM-VISHWAKARMA",
+    "scheme_name": "PM Vishwakarma Yojana",
+    "agency": "Ministry of Micro, Small and Medium Enterprises (MSME)",
+    "level": "Central",
+    "state": null,
+    "description": "End-to-end recognition, skill upgradation, toolkit incentive, and concessional collateral-free enterprise development credit for traditional artisans and craftspeople across 18 designated trades.",
+    "scheme_types": ["Business loans", "Microfinance schemes"],
+    "eligible_categories": ["General", "OBC", "SC", "ST", "EWS", "Minority", "Women", "Artisan"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": null,
+    "min_loan": 10000,
+    "max_loan": 300000,
+    "interest": "Concessional 5% p.a. to beneficiary (with Government interest subvention cap up to 8%)",
+    "repayment": "18 months for Tranche 1 (up to ₹1 lakh) and 30 months for Tranche 2 (up to ₹2 lakh)",
+    "benefits": [
+      "PM Vishwakarma Certificate and ID card recognizing traditional artisans.",
+      "Collateral-free enterprise credit: ₹1 lakh in Tranche 1 and ₹2 lakh in Tranche 2 at concessional 5% interest rate.",
+      "Toolkit e-voucher incentive up to ₹15,000 plus basic/advanced skill training with ₹500 daily stipend."
+    ],
+    "eligibility_requirements": [
+      "Self-employed artisan or craftsperson working with hands and tools in one of the 18 covered traditional trades (e.g., carpenter, blacksmith, weaver, potter, cobbler, tailor, mason, goldsmith, barber).",
+      "Minimum age of 18 years on date of registration.",
+      "Applicant or family member must not be in government service and must not have availed similar credit-based self-employment loans (PMEGP, PM SVANidhi, MUDRA) in the past 5 years (exceptions apply for fully repaid MUDRA/SVANidhi)."
+    ],
+    "documents": [
+      "Aadhaar Card linked with active mobile number",
+      "Ration Card / Family ID",
+      "Active bank account details",
+      "Biometric verification via Common Service Centre (CSC)",
+      "Three-tier verification (Gram Panchayat / ULB, District Implementation Committee, Screening Committee)"
+    ],
+    "available_through_private_lenders": true,
+    "verification": "Official",
+    "sources": [
+      {
+        "label": "PM Vishwakarma Official Portal",
+        "url": "https://pmvishwakarma.gov.in/"
+      }
+    ],
+    "notes": "Requires enrollment in one of the 18 notified traditional artisan trades and completion of 3-tier verification before loan disbursement.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "PM-SVANIDHI",
+    "scheme_name": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+    "agency": "Ministry of Housing and Urban Affairs (MoHUA)",
+    "level": "Central",
+    "state": null,
+    "description": "Special micro-credit facility providing collateral-free working capital loans in graded tranches to urban and peri-urban street vendors, with interest subsidy and digital cashback incentives.",
+    "scheme_types": ["Microfinance schemes", "Business loans"],
+    "eligible_categories": ["General", "OBC", "SC", "ST", "EWS", "Minority", "Women", "Street Vendors"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": null,
+    "min_loan": 10000,
+    "max_loan": 50000,
+    "interest": "Prevailing lender rate with 7% p.a. interest subsidy on timely/early repayment",
+    "repayment": "12 months (1st tranche ₹10,000), 18 months (2nd tranche ₹20,000), 36 months (3rd tranche ₹50,000)",
+    "benefits": [
+      "Collateral-free working capital loan in progressive tranches: ₹10,000, ₹20,000, and ₹50,000.",
+      "7% per annum interest subsidy credited quarterly upon timely or early repayment.",
+      "Digital transaction cashback incentives up to ₹1,200 per year for adopting UPI/QR payments."
+    ],
+    "eligibility_requirements": [
+      "Must be a street vendor engaged in vending in urban areas (or surrounding peri-urban/rural areas vending in ULB limits).",
+      "Possession of Certificate of Vending (CoV) / Identity Card issued by Urban Local Body (ULB), OR Letter of Recommendation (LoR) from ULB / Town Vending Committee."
+    ],
+    "documents": [
+      "Aadhaar Card and Voter ID",
+      "Certificate of Vending / Vendor ID Card or ULB Letter of Recommendation",
+      "Active savings bank account linked to Aadhaar",
+      "Mobile number linked with Aadhaar for e-KYC"
+    ],
+    "available_through_private_lenders": true,
+    "verification": "Official",
+    "sources": [
+      {
+        "label": "PM SVANidhi Official Portal",
+        "url": "https://pmsvanidhi.mohua.gov.in/"
+      }
+    ],
+    "notes": "Verify current active application window and tranche caps with the Urban Local Body (ULB) or PM SVANidhi portal as extensions/revisions are notified periodically by MoHUA.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "CGTMSE-GUARANTEE",
+    "scheme_name": "Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE)",
+    "agency": "Ministry of MSME & SIDBI (CGTMSE Trust)",
+    "level": "Central",
+    "state": null,
+    "description": "Credit guarantee cover mechanism enabling Member Lending Institutions (MLIs) to extend collateral-free credit facilities (term loans and working capital) to eligible Micro and Small Enterprises.",
+    "scheme_types": ["Business loans"],
+    "eligible_categories": ["General", "OBC", "SC", "ST", "EWS", "Minority", "Women", "Persons with Disabilities"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": null,
+    "min_loan": null,
+    "max_loan": 50000000,
+    "interest": "As charged by Member Lending Institution (plus annual guarantee fee as per CGTMSE slab)",
+    "repayment": "As per lending bank sanction terms",
+    "benefits": [
+      "Collateral-free and third-party guarantee-free credit cover for eligible MSE loans up to ₹5 crore (check official circular for recent ₹10 crore enhancement milestones).",
+      "Higher guarantee coverage (up to 85%) for Micro Enterprises, Women entrepreneurs, SC/ST entrepreneurs, and MSEs in aspirational districts.",
+      "Available for both new and existing manufacturing, service, and retail trade MSE units."
+    ],
+    "eligibility_requirements": [
+      "Unit must be a registered Micro or Small Enterprise (Udyam Registration) engaged in manufacturing, service, or eligible retail/wholesale activity.",
+      "Credit facility must be sanctioned by a CGTMSE-registered Member Lending Institution (bank/NBFC/SFB).",
+      "CGTMSE does not lend directly to borrowers; borrowers apply through an MLI."
+    ],
+    "documents": [
+      "Udyam Registration Certificate",
+      "KYC documents of promoters / business entity",
+      "Financial projections / DPR and past balance sheets (for existing units)",
+      "Bank loan application with MLI credit appraisal"
+    ],
+    "available_through_private_lenders": true,
+    "verification": "Official",
+    "sources": [
+      {
+        "label": "CGTMSE Official Website",
+        "url": "https://www.cgtmse.in/"
+      }
+    ],
+    "notes": "CGTMSE is a credit guarantee scheme applied by the bank on the borrower's behalf, not a direct lending window. Check cgtmse.in for latest guarantee ceiling and annual guarantee fee revisions.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "NSFDC-TERM-LOAN",
+    "scheme_name": "NSFDC Term Loan & Mahila Samriddhi Yojana (SC Development)",
+    "agency": "National Scheduled Castes Finance and Development Corporation (NSFDC)",
+    "level": "Central",
+    "state": null,
+    "description": "Concessional term loans and micro-credit financial assistance routed through State Channelizing Agencies (SCAs, e.g., Dr. B.R. Ambedkar Development Corporation in Karnataka) and partner banks for Scheduled Caste beneficiaries.",
+    "scheme_types": ["Business loans", "Microfinance schemes"],
+    "eligible_categories": ["SC", "Women"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": 300000,
+    "min_loan": 50000,
+    "max_loan": 3000000,
+    "interest": "Concessional 4% to 8% p.a. depending on loan slab and sub-scheme (e.g., 4% under Mahila Samriddhi Yojana)",
+    "repayment": "Up to 5 to 10 years depending on sub-scheme and project size",
+    "benefits": [
+      "Concessional interest rates substantially lower than commercial bank rates for SC entrepreneurs.",
+      "Mahila Samriddhi Yojana offers micro-credit up to ₹1.40 lakh specifically for SC women entrepreneurs at ~4% p.a.",
+      "General Term Loan supports viable income-generating projects up to ₹30 lakh through channelizing agencies."
+    ],
+    "eligibility_requirements": [
+      "Applicant must belong to a Scheduled Caste (SC) community with valid Caste Certificate.",
+      "Annual family income must not exceed ₹3,00,000 (₹3 lakh) per annum as per NSFDC norms.",
+      "Must be 18 years or above and propose a viable income-generating activity."
+    ],
+    "documents": [
+      "Valid Scheduled Caste (SC) Certificate issued by competent authority",
+      "Annual Family Income Certificate (within ₹3 lakh ceiling)",
+      "Aadhaar Card and Residence Proof",
+      "Project proposal / quotation for income-generating activity",
+      "Bank passbook copy and passport-size photographs"
+    ],
+    "available_through_private_lenders": false,
+    "verification": "Official",
+    "sources": [
+      {
+        "label": "NSFDC Official Website",
+        "url": "https://nsfdc.nic.in/"
+      }
+    ],
+    "notes": "Disbursed through State Channelizing Agencies (in Karnataka: Dr. B.R. Ambedkar Development Corporation) and designated Regional Rural Banks / Public Sector Banks. Verify current slab-wise ceilings on nsfdc.nic.in.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "NBCFDC-TERM-LOAN",
+    "scheme_name": "NBCFDC General Term Loan & New Swarnima Scheme (OBC)",
+    "agency": "National Backward Classes Finance and Development Corporation (NBCFDC)",
+    "level": "Central",
+    "state": null,
+    "description": "Concessional financial assistance for members of Backward Classes (OBC) living below the ₹3 lakh annual family income limit for self-employment, small business, agriculture allied ventures, and women entrepreneurship.",
+    "scheme_types": ["Business loans", "Microfinance schemes"],
+    "eligible_categories": ["OBC", "Women", "Artisan"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": 300000,
+    "min_loan": 25000,
+    "max_loan": 1500000,
+    "interest": "Concessional 5% to 8% p.a. (5% under New Swarnima Scheme for OBC women up to ₹2 lakh)",
+    "repayment": "Up to 8 years (96 months) depending on scheme category",
+    "benefits": [
+      "Concessional term loans up to ₹15 lakh for viable small business, artisan, service, and transport ventures.",
+      "New Swarnima Scheme provides up to ₹2 lakh at 5% p.a. interest for OBC women entrepreneurs with zero self-investment requirement up to scheme limits.",
+      "Routed via State Channelizing Agencies (e.g., D. Devaraj Urs Backward Classes Development Corporation in Karnataka) and RRBs."
+    ],
+    "eligibility_requirements": [
+      "Applicant must belong to Other Backward Classes (OBC) notified by Central or State Government.",
+      "Annual family income must be up to ₹3,00,000.",
+      "Applicant should be aged 18 years or above."
+    ],
+    "documents": [
+      "OBC Caste Certificate",
+      "Income Certificate (annual family income ≤ ₹3 lakh)",
+      "Aadhaar Card and address proof",
+      "Viable business / self-employment project estimate",
+      "Bank account details and passport photos"
+    ],
+    "available_through_private_lenders": false,
+    "verification": "Official",
+    "sources": [
+      {
+        "label": "NBCFDC Official Website",
+        "url": "https://nbcfdc.gov.in/"
+      }
+    ],
+    "notes": "Applications are routed through authorized State Channelizing Agencies and partner RRBs/PSBs. Confirm current sub-scheme ceilings and New Swarnima guidelines on nbcfdc.gov.in.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "NBCFDC-EDUCATION",
+    "scheme_name": "NBCFDC / NSFDC Education Loan Scheme (Higher & Technical Studies)",
+    "agency": "NBCFDC & NSFDC (Ministry of Social Justice & Empowerment)",
+    "level": "Central",
+    "state": null,
+    "description": "Concessional education loans for eligible OBC and SC students pursuing professional, technical, and higher education courses in India or abroad through channelizing agencies.",
+    "scheme_types": ["Education loans"],
+    "eligible_categories": ["SC", "OBC", "Women"],
+    "gender": null,
+    "min_age": 16,
+    "max_age": null,
+    "max_family_income": 300000,
+    "min_loan": null,
+    "max_loan": 2000000,
+    "interest": "Concessional 3.5% to 4% p.a. (0.5% interest rebate for female students in applicable sub-schemes)",
+    "repayment": "Repayment begins after course completion + moratorium period (typically up to 10 years)",
+    "benefits": [
+      "Low concessional interest rate (~4% p.a., and ~3.5% p.a. for girl students under NBCFDC Education Loan).",
+      "Covers tuition fees, hostel charges, examination fees, books, and equipment for recognized diploma/degree/postgraduate courses.",
+      "Loans up to ₹15 lakh (India) and ₹20 lakh (abroad) depending on the specific corporation's guidelines."
+    ],
+    "eligibility_requirements": [
+      "Student must belong to SC (NSFDC) or OBC (NBCFDC) category with valid caste certificate.",
+      "Annual family income within the ₹3,00,000 ceiling.",
+      "Admission secured in a recognized professional, technical, or higher education institution."
+    ],
+    "documents": [
+      "Admission confirmation letter & fee structure from institution",
+      "Marksheets of previous qualifying examinations",
+      "SC / OBC Caste Certificate and Family Income Certificate",
+      "Student and co-applicant Aadhaar, PAN, and residence proof"
+    ],
+    "available_through_private_lenders": false,
+    "verification": "Secondary",
+    "sources": [
+      {
+        "label": "NBCFDC Education Loan Portal",
+        "url": "https://nbcfdc.gov.in/"
+      },
+      {
+        "label": "NSFDC Educational Loan Information",
+        "url": "https://nsfdc.nic.in/"
+      }
+    ],
+    "notes": "Exact loan caps and moratorium periods differ slightly between NSFDC and NBCFDC; verify exact course eligibility and latest circular with your State Channelizing Agency before applying.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "NSTFDC-TERM-LOAN",
+    "scheme_name": "NSTFDC Term Loan & Adivasi Mahila Sashaktikaran Yojana (ST)",
+    "agency": "National Scheduled Tribes Finance and Development Corporation (NSTFDC)",
+    "level": "Central",
+    "state": null,
+    "description": "Concessional financial assistance for Scheduled Tribe (ST) entrepreneurs and ST women for viable self-employment, agriculture, artisan, and micro-enterprise ventures.",
+    "scheme_types": ["Business loans", "Microfinance schemes"],
+    "eligible_categories": ["ST", "Women", "Artisan"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": 300000,
+    "min_loan": 25000,
+    "max_loan": 5000000,
+    "interest": "Concessional 4% p.a. (AMSY for ST women up to ₹2 lakh) and 6% to 8% p.a. for Term Loans",
+    "repayment": "Up to 5 to 10 years including moratorium period",
+    "benefits": [
+      "Adivasi Mahila Sashaktikaran Yojana (AMSY) provides concessional loans up to ₹2 lakh at 4% p.a. exclusively for ST women.",
+      "Term Loan scheme supports viable projects up to ₹50 lakh per unit (funding up to 90% of project cost).",
+      "Micro Credit Scheme supports Self Help Groups (SHGs) of ST beneficiaries."
+    ],
+    "eligibility_requirements": [
+      "Applicant must belong to a recognized Scheduled Tribe (ST) community.",
+      "Annual family income must not exceed ₹3,00,000 per annum.",
+      "Must be 18 years or older with a viable income-generating activity."
+    ],
+    "documents": [
+      "Scheduled Tribe (ST) Caste Certificate",
+      "Annual Family Income Certificate (≤ ₹3 lakh)",
+      "Aadhaar Card and Residence Proof",
+      "Project report / cost estimate and bank details"
+    ],
+    "available_through_private_lenders": false,
+    "verification": "Official",
+    "sources": [
+      {
+        "label": "NSTFDC Official Portal",
+        "url": "https://nstfdc.tribal.gov.in/"
+      }
+    ],
+    "notes": "In Karnataka, ST schemes are coordinated with Karnataka Maharshi Valmiki Scheduled Tribes Development Corporation and partner banks.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "NSKFDC-TERM-LOAN",
+    "scheme_name": "NSKFDC General Term Loan & Swachhta Udyami Yojana",
+    "agency": "National Safai Karamcharis Finance and Development Corporation (NSKFDC)",
+    "level": "Central",
+    "state": null,
+    "description": "Concessional credit and rehabilitation loans for Safai Karamcharis, manual scavengers, waste pickers, and their dependents for alternative self-employment, sanitation equipment, and education.",
+    "scheme_types": ["Business loans", "Microfinance schemes", "Education loans"],
+    "eligible_categories": ["SC", "ST", "OBC", "General", "Women"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": null,
+    "min_loan": 50000,
+    "max_loan": 1500000,
+    "interest": "Concessional 4% to 6% p.a. (with additional rebate for women and timely repayment)",
+    "repayment": "Up to 5 to 10 years depending on sub-scheme",
+    "benefits": [
+      "No annual family income ceiling for verified Safai Karamcharis and their dependents.",
+      "Concessional General Term Loan up to ₹15 lakh and Mahila Samriddhi Yojana up to ₹1 lakh at ~4% p.a.",
+      "Supports skill training, alternative livelihoods, and mechanized sanitation enterprises under NAMASTE / Swachhta Udyami Yojana."
+    ],
+    "eligibility_requirements": [
+      "Applicant must be a verified Safai Karamchari, manual scavenger, waste picker, or their dependent.",
+      "Identification certificate from competent municipal/district authority or NAMASTE survey registry.",
+      "Minimum age of 18 years for business/term loan sub-schemes."
+    ],
+    "documents": [
+      "Safai Karamchari / Dependent Identification Certificate",
+      "Aadhaar Card and Residence Proof",
+      "Project estimate / quotation for livelihood venture",
+      "Bank account details and photographs"
+    ],
+    "available_through_private_lenders": false,
+    "verification": "Secondary",
+    "sources": [
+      {
+        "label": "NSKFDC Official Website",
+        "url": "https://nskfdc.nic.in/"
+      }
+    ],
+    "notes": "Eligibility is strictly occupational/target-group based (Safai Karamcharis and dependents) regardless of caste or income ceiling. Confirm active channelizing agency quotas on nskfdc.nic.in.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "NDFDC-DIVYANGJAN",
+    "scheme_name": "NDFDC Divyangjan Swavalamban Yojana (PwD Loan & Education)",
+    "agency": "National Divyangjan Finance and Development Corporation (NDFDC)",
+    "level": "Central",
+    "state": null,
+    "description": "Concessional self-employment, business, assistive-device, and higher education loans for Indian citizens with benchmark disability (40% or above).",
+    "scheme_types": ["Business loans", "Education loans", "Microfinance schemes"],
+    "eligible_categories": ["Persons with Disabilities", "General", "OBC", "SC", "ST", "EWS", "Minority", "Women"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": null,
+    "min_loan": 25000,
+    "max_loan": 5000000,
+    "interest": "Concessional 5% to 9% p.a. (4% p.a. for education loans; 1% rebate for women with disabilities and 0.5% for timely repayment)",
+    "repayment": "Up to 10 years depending on loan slab and purpose",
+    "benefits": [
+      "Concessional loans up to ₹50 lakh for self-employment, small business, service sector, or agricultural ventures.",
+      "Education loans at 4% p.a. for higher, technical, and vocational studies in India or abroad.",
+      "Additional 1% interest rebate for female beneficiaries with disabilities."
+    ],
+    "eligibility_requirements": [
+      "Indian citizen with 40% or more benchmark disability certified via UDID Card / Government Disability Certificate.",
+      "Age 18 years or above for business/self-employment loans (no lower age bar for education loans).",
+      "No annual family income limit under current NDFDC Divyangjan Swavalamban guidelines (verify latest circular)."
+    ],
+    "documents": [
+      "UDID Card or Disability Certificate (≥ 40% benchmark disability)",
+      "Aadhaar Card and Residence Proof",
+      "Project report / course admission letter",
+      "Bank passbook and passport-size photographs"
+    ],
+    "available_through_private_lenders": false,
+    "verification": "Official",
+    "sources": [
+      {
+        "label": "NDFDC Official Portal",
+        "url": "https://nhfdc.nic.in/"
+      }
+    ],
+    "notes": "Formerly known as NHFDC. Applications are processed via State Channelizing Agencies and partner RRBs / Public Sector Banks.",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "NMDFC-TERM-EDU",
+    "scheme_name": "NMDFC Term Loan, Virasat & Education Loan (Minorities)",
+    "agency": "National Minorities Development & Finance Corporation (NMDFC)",
+    "level": "Central",
+    "state": null,
+    "description": "Concessional term loans, artisan credit (Virasat), micro-finance, and education loans for notified minority communities (Muslims, Christians, Sikhs, Buddhists, Parsis, and Jains).",
+    "scheme_types": ["Business loans", "Education loans", "Microfinance schemes"],
+    "eligible_categories": ["Minority", "Women", "Artisan"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null,
+    "max_family_income": 800000,
+    "min_loan": 50000,
+    "max_loan": 3000000,
+    "interest": "Concessional 3% to 8% p.a. (Credit Line 1: ≤ ₹1.20 lakh/₹98k income at 6%; Credit Line 2: ≤ ₹8 lakh income at 8% / 6% for women)",
+    "repayment": "Up to 5 years for Term Loan; up to 5 years post-moratorium for Education Loan",
+    "benefits": [
+      "Two-tier income coverage: Credit Line 1 for lower-income families and Credit Line 2 for families with annual income up to ₹8 lakh.",
+      "Term loans up to ₹20 lakh (CL-1) and ₹30 lakh (CL-2) for self-employment and business expansion.",
+      "Education loans at 3% p.a. (CL-1) or 8% / 5% for women (CL-2), plus Virasat scheme for minority artisans."
+    ],
+    "eligibility_requirements": [
+      "Applicant must belong to one of the six centrally notified minority communities (Muslim, Christian, Sikh, Buddhist, Parsi, or Jain).",
+      "Annual family income within Credit Line 1 (₹98,000 rural / ₹1.20 lakh urban) or Credit Line 2 (up to ₹8,00,000).",
+      "In Karnataka, routed through Karnataka Minorities Development Corporation (KMDC) or partner banks."
+    ],
+    "documents": [
+      "Minority Community Certificate / Self-declaration as required by SCA",
+      "Annual Family Income Certificate",
+      "Aadhaar Card and Residence Proof",
+      "Project report or educational admission documents",
+      "Bank account details"
+    ],
+    "available_through_private_lenders": false,
+    "verification": "Official",
+    "sources": [
+      {
+        "label": "NMDFC Official Website",
+        "url": "https://www.nmdfc.org/"
+      },
+      {
+        "label": "Karnataka Minorities Development Corporation (KMDC)",
+        "url": "https://kmdconline.karnataka.gov.in/"
+      }
+    ],
+    "notes": "Verify state-specific annual allocation and active intake windows through KMDC (Karnataka Minorities Development Corporation).",
+    "last_checked": "2026-02-15"
+  },
+  {
+    "scheme_code": "KA-UDYOGINI",
+    "scheme_name": "Karnataka Udyogini Scheme (KSWDC)",
+    "agency": "Karnataka State Women's Development Corporation (KSWDC)",
+    "level": "State",
+    "state": "Karnataka",
+    "description": "State-level subsidized bank-linked business loan scheme empowering women entrepreneurs in Karnataka (including Bagalkote district) to start micro-enterprises in retail, services, tailoring, dairy, and small manufacturing.",
+    "scheme_types": ["Business loans", "Microfinance schemes"],
+    "eligible_categories": ["Women", "SC", "ST", "OBC", "General", "EWS", "Minority", "Persons with Disabilities"],
+    "gender": "Female",
+    "min_age": 18,
+    "max_age": 55,
+    "max_family_income": 200000,
+    "min_loan": 100000,
+    "max_loan": 300000,
+    "interest": "Bank-linked commercial/priority lending rate with 30% to 50% KSWDC capital subsidy",
+    "repayment": "As per lending bank norms (typically 3 to 5 years)",
+    "benefits": [
+      "Bank-linked loan up to ₹3,00,000 for 88+ small-scale business and service activities.",
+      "Subsidy up to 50% (max ₹1.50 lakh) for SC/ST women and up to 30% (max ₹90,000) for General/Special category women (check current state notification).",
+      "Dedicated support through District Women & Child Development / KSWDC Taluk offices in Bagalkote."
+    ],
+    "eligibility_requirements": [
+      "Applicant must be a female permanent resident of Karnataka aged between 18 and 55 years.",
+      "Annual family income limit: up to ₹1,50,000 for General category and up to ₹2,00,000 for SC/ST women (no income ceiling for widows/destitute/disabled women in specific circulars — verify current KSWDC notification).",
+      "Applicant must not have defaulted on any prior bank loan."
+    ],
+    "documents": [
+      "Karnataka Domicile / Residence Proof and Aadhaar Card",
+      "Income Certificate & Caste Certificate (if SC/ST)",
+      "Age proof (Birth certificate / SSLC marks card / Aadhaar)",
+      "Project report and bank passbook copy",
+      "Special category proof (widow / disability certificate, if applicable)"
+    ],
+    "available_through_private_lenders": false,
+    "verification": "Needs Check",
+    "sources": [
+      {
+        "label": "KSWDC Official Portal (Karnataka)",
+        "url": "https://kswdc.karnataka.gov.in/"
+      },
+      {
+        "label": "Seva Sindhu Karnataka Portal",
+        "url": "https://sevasindhu.karnataka.gov.in/"
+      }
+    ],
+    "notes": "Marked Needs Check: Annual income limits, exact subsidy percentages, and online application open dates for Karnataka Udyogini are periodically revised via state government circulars on Seva Sindhu / KSWDC. Always verify current year intake status via the official links before applying.",
+    "last_checked": "2026-02-15"
+  }
+]

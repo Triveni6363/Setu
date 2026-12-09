@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block page_heading %}Eligibility Checker{% endblock %}
+
+{% block content %}
+<div class="setu-card p-4 mb-4">
+  <h1 class="h4 fw-bold mb-1">Interactive Rule-Based Eligibility Checker</h1>
+  <p class="small text-muted mb-3">
+    Compares your details against stored scheme rules. Missing fields are never treated as automatic ineligibility.
+  </p>
+
+  <form method="POST" class="row g-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <div class="col-md-2">
+      <label class="form-label small">Age</label>
+      <input name="age" type="number" class="form-control" value="{{ eval_input.age if eval_input.age is not none else '' }}" />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small">Annual Income (₹)</label>
+      <input name="annual_family_income" type="number" class="form-control" value="{{ eval_input.annual_family_income|int if eval_input.annual_family_income is not none else '' }}" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small">Category</label>
+      <select name="category" class="form-select">
+        <option value="">Not specified</option>
+        {% for c in ['General', 'OBC', 'SC', 'ST', 'EWS', 'Minority', 'Other'] %}
+          <option value="{{ c }}" {% if eval_input.category == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small">Gender</label>
+      <select name="gender" class="form-select">
+        <option value="">Not specified</option>
+        {% for g in ['Female', 'Male', 'Other', 'Prefer not to say'] %}
+          <option value="{{ g }}" {% if eval_input.gender == g %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small">Occupation</label>
+      <input name="occupation" type="text" class="form-control" value="{{ eval_input.occupation or '' }}" />
+    </div>
+    <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-3 small">
+      <div class="d-flex gap-3 flex-wrap">
+        <label><input type="checkbox" name="is_artisan" {% if eval_input.is_artisan %}checked{% endif %} /> Artisan</label>
+        <label><input type="checkbox" name="is_street_vendor" {% if eval_input.is_street_vendor %}checked{% endif %} /> Street Vendor</label>
+        <label><input type="checkbox" name="is_pwd" {% if eval_input.is_pwd %}checked{% endif %} /> PwD</label>
+      </div>
+      <button type="submit" class="btn btn-sm btn-setu-primary">Evaluate Eligibility</button>
+    </div>
+  </form>
+</div>
+
+{% for title, color, items in [
+  ('Eligible Schemes', 'text-success', evaluation.eligible),
+  ('Potentially Eligible Schemes (Additional Info Needed)', 'text-warning', evaluation.potentially_eligible),
+  ('Not Eligible Schemes', 'text-danger', evaluation.not_eligible)
+] %}
+<h2 class="h6 fw-bold mt-4 mb-2 {{ color }}">{{ title }} ({{ items|length }})</h2>
+{% for r in items %}
+<div class="setu-card p-3 mb-2">
+  <div class="d-flex justify-content-between align-items-start gap-2">
+    <div>
+      <a href="{{ url_for('scheme_detail', scheme_code=r.scheme.scheme_code) }}" class="fw-bold text-decoration-none text-dark">{{ r.scheme.scheme_name }}</a>
+      <div class="small text-muted">{{ r.scheme.agency }} · {{ r.scheme.verification }}</div>
+    </div>
+    <span class="small fw-semibold font-mono-num">Max {{ r.scheme.max_loan|inr }}</span>
+  </div>
+  {% if r.matched_reasons %}
+    <ul class="small text-success mt-2 mb-1">{% for m in r.matched_reasons %}<li>{{ m }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if r.missing_fields %}
+    <ul class="small text-warning mb-1">{% for m in r.missing_fields %}<li>Missing: {{ m }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if r.disqualifying_reasons %}
+    <ul class="small text-danger mb-0">{% for d in r.disqualifying_reasons %}<li>{{ d }}</li>{% endfor %}</ul>
+  {% endif %}
+</div>
+{% else %}
+<p class="small text-muted">None in this group.</p>
+{% endfor %}
+{% endfor %}
+
+<div class="setu-card p-3 mt-4 small text-muted">
+  <strong>Disclaimer:</strong> Scheme eligibility indicates alignment with stored rules and does not guarantee final loan sanction by any bank or agency.
+</div>
+{% endblock %}

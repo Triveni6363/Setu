@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block page_heading %}Sign In{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+  <div class="col-md-6 col-lg-5">
+    <div class="setu-card p-4">
+      <h1 class="h4 fw-bold mb-1">Sign in to SETU</h1>
+      <p class="small text-muted mb-4">Access your citizen profile, eligibility checks, and saved history.</p>
+      <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <div class="mb-3">
+          <label for="email" class="form-label small fw-medium">Email address</label>
+          <input id="email" name="email" type="email" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label small fw-medium">Password</label>
+          <input id="password" name="password" type="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-setu-primary w-100">Sign In</button>
+      </form>
+      <p class="small text-muted text-center mt-3 mb-0">
+        New to SETU? <a href="{{ url_for('register') }}">Create an account</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+{% block title %}Admin Console — SETU{% endblock %}
+{% block page_heading %}Administrator Console{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <p class="small text-teal fw-semibold mb-1">SETU Administration · {{ session.get('email') }}</p>
+    <h1 class="h4 fw-bold mb-0">Scheme Verification, Channel Partner &amp; Usage Console</h1>
+  </div>
+</div>
+
+<!-- Live KPI Summary -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border p-3">
+      <div class="small text-muted">Registered Citizens</div>
+      <div class="fs-3 fw-bold font-monospace mt-1">{{ analytics.metrics.total_citizens }}</div>
+      <div class="small text-muted">{{ analytics.metrics.completed_profiles }} completed profiles</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border p-3">
+      <div class="small text-muted">Schemes Online</div>
+      <div class="fs-3 fw-bold font-monospace text-primary mt-1">{{ analytics.metrics.total_schemes }}</div>
+      <div class="small text-muted">{{ analytics.metrics.official_schemes }} Official · {{ analytics.metrics.needs_check_schemes }} Needs Check</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border p-3">
+      <div class="small text-muted">Channel Partners</div>
+      <div class="fs-3 fw-bold font-monospace text-success mt-1">{{ analytics.metrics.total_partners }}</div>
+      <div class="small text-muted">{{ analytics.metrics.verified_partners }} verified desks</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border p-3">
+      <div class="small text-muted">Citizen Guidance Runs</div>
+      <div class="fs-3 fw-bold font-monospace mt-1">
+        {{ analytics.metrics.total_eligibility_checks + analytics.metrics.total_recommendations + analytics.metrics.total_rag_questions }}
+      </div>
+      <div class="small text-muted">
+        {{ analytics.metrics.total_eligibility_checks }} checks · {{ analytics.metrics.total_recommendations }} recs · {{ analytics.metrics.total_rag_questions }} Q&amp;A
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add New Government Scheme -->
+<div class="card border mb-4">
+  <div class="card-header bg-white fw-bold">Add New Verified Government Scheme</div>
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('admin_add_scheme') }}" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <div class="col-md-3">
+        <label class="form-label small">Scheme Code *</label>
+        <input type="text" name="scheme_code" class="form-control form-control-sm" placeholder="KA-KAYAKA-2026" required />
+      </div>
+      <div class="col-md-5">
+        <label class="form-label small">Scheme Name *</label>
+        <input type="text" name="scheme_name" class="form-control form-control-sm" required />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small">Government Agency *</label>
+        <input type="text" name="agency" class="form-control form-control-sm" required />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small">Level *</label>
+        <select name="level" class="form-select form-select-sm">
+          <option value="State">State</option>
+          <option value="Central">Central</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small">State (if State)</label>
+        <input type="text" name="state" class="form-control form-control-sm" value="Karnataka" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small">Verification *</label>
+        <select name="verification" class="form-select form-select-sm">
+          <option value="Official">Official</option>
+          <option value="Secondary">Secondary</option>
+          <option value="Needs Check">Needs Check</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small">Max Loan (₹)</label>
+        <input type="number" name="max_loan" class="form-control form-control-sm" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small">Eligible Categories (comma-separated)</label>
+        <input type="text" name="eligible_categories" class="form-control form-control-sm" value="General, OBC, SC, ST, Women" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small">Scheme Types (comma-separated)</label>
+        <input type="text" name="scheme_types" class="form-control form-control-sm" value="Business Loan, Microfinance" />
+      </div>
+      <div class="col-12">
+        <label class="form-label small">Description *</label>
+        <textarea name="description" rows="2" class="form-control form-control-sm" required></textarea>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small">Benefits (one per line)</label>
+        <textarea name="benefits" rows="3" class="form-control form-control-sm"></textarea>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small">Eligibility Rules (one per line)</label>
+        <textarea name="eligibility_requirements" rows="3" class="form-control form-control-sm"></textarea>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small">Required Documents (one per line)</label>
+        <textarea name="documents" rows="3" class="form-control form-control-sm">Aadhaar Card
+Income Certificate
+Bank Passbook</textarea>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small">Official Source Label *</label>
+        <input type="text" name="source_label" class="form-control form-control-sm" placeholder="Karnataka Seva Sindhu" required />
+      </div>
+      <div class="col-md-5">
+        <label class="form-label small">Official Source URL * (https://...)</label>
+        <input type="url" name="source_url" class="form-control form-control-sm" placeholder="https://sevasindhu.karnataka.gov.in" required />
+      </div>
+      <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-sm btn-setu-primary w-100">Publish Scheme Live</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Existing Schemes Online -->
+<div class="card border mb-4">
+  <div class="card-header bg-white fw-bold">Existing Government Schemes Online ({{ schemes|length }})</div>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-0 small">
+      <thead class="table-light">
+        <tr>
+          <th>Scheme &amp; Agency</th>
+          <th>Max Loan</th>
+          <th>Verification</th>
+          <th class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in schemes %}
+          <tr>
+            <td>
+              <a href="{{ url_for('scheme_detail', scheme_code=s.scheme_code) }}" class="fw-semibold text-decoration-none">{{ s.scheme_name }}</a>
+              <div class="text-muted">{{ s.scheme_code }} · {{ s.agency }}</div>
+            </td>
+            <td class="font-monospace">{{ s.max_loan|inr }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('admin_verify_scheme', scheme_code=s.scheme_code) }}" class="d-flex gap-1">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <select name="verification" class="form-select form-select-sm" style="width:auto">
+                  <option value="Official" {% if s.verification == 'Official' %}selected{% endif %}>Official</option>
+                  <option value="Secondary" {% if s.verification == 'Secondary' %}selected{% endif %}>Secondary</option>
+                  <option value="Needs Check" {% if s.verification == 'Needs Check' %}selected{% endif %}>Needs Check</option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+              </form>
+            </td>
+            <td class="text-end">
+              <form method="POST" action="{{ url_for('admin_delete_scheme', scheme_code=s.scheme_code) }}" class="d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add & Manage Channel Partners -->
+<div class="card border mb-4">
+  <div class="card-header bg-white fw-bold">Add Verified Channel Partner (Bagalkote &amp; Karnataka)</div>
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('admin_add_partner') }}" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <div class="col-md-5">
+        <label class="form-label small">Partner / Branch Name *</label>
+        <input type="text" name="partner_name" class="form-control form-control-sm" required />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small">Partner Type *</label>
+        <input type="text" name="partner_type" class="form-control form-control-sm" value="Lead Bank Office" required />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small">District *</label>
+        <input type="text" name="district" class="form-control form-control-sm" value="Bagalkote" required />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small">Taluk *</label>
+        <input type="text" name="taluk" class="form-control form-control-sm" value="Bagalkote" required />
+      </div>
+      <div class="col-md-5">
+        <label class="form-label small">Address *</label>
+        <input type="text" name="address" class="form-control form-control-sm" required />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small">Phone *</label>
+        <input type="text" name="contact_phone" class="form-control form-control-sm" required />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small">Latitude *</label>
+        <input type="number" step="any" name="latitude" class="form-control form-control-sm" value="16.185" required />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small">Longitude *</label>
+        <input type="number" step="any" name="longitude" class="form-control form-control-sm" value="75.696" required />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small">Supported Schemes</label>
+        <input type="text" name="supported_schemes" class="form-control form-control-sm" value="PMMY (MUDRA), PMEGP, Stand-Up India" />
+      </div>
+      <div class="col-md-3 d-flex align-items-end">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="verified" id="pVerifiedCheck" checked />
+          <label class="form-check-label small" for="pVerifiedCheck">Mark Verified Partner</label>
+        </div>
+      </div>
+      <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-sm btn-setu-teal w-100">Publish Channel Partner</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card border mb-4">
+  <div class="card-header bg-white fw-bold">Channel Partners Directory ({{ partners|length }})</div>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-0 small">
+      <thead class="table-light">
+        <tr>
+          <th>Partner &amp; Address</th>
+          <th>Taluk / Type</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in partners %}
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ p.partner_name }}</div>
+              <div class="text-muted">{{ p.address }} · {{ p.contact_phone }}</div>
+            </td>
+            <td>{{ p.taluk }}, {{ p.district }} · {{ p.partner_type }}</td>
+            <td>
+              {% if p.is_demo_data %}
+                <span class="text-warning fw-semibold">Demonstration</span>
+              {% else %}
+                <span class="text-success fw-semibold">Verified Partner</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <form method="POST" action="{{ url_for('admin_verify_partner', partner_id=p.id) }}" class="d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <input type="hidden" name="verified" value="{{ '1' if p.is_demo_data else '0' }}" />
+                <button type="submit" class="btn btn-sm btn-outline-primary">{{ 'Verify' if p.is_demo_data else 'Mark Demo' }}</button>
+              </form>
+              <form method="POST" action="{{ url_for('admin_delete_partner', partner_id=p.id) }}" class="d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Registered Citizens Table -->
+<div class="card border">
+  <div class="card-header bg-white fw-bold">Registered Citizens ({{ analytics.users|length }})</div>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-0 small">
+      <thead class="table-light">
+        <tr>
+          <th>Citizen</th>
+          <th>District / Category</th>
+          <th>Recommendations</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in analytics.users %}
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ u.full_name }}</div>
+              <div class="text-muted">{{ u.email }}</div>
+            </td>
+            <td>{{ u.district or 'Pending' }} · {{ u.category or 'Pending' }}</td>
+            <td class="font-monospace">{{ u.rec_count }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

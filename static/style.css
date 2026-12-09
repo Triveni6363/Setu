@@ -1,0 +1,75 @@
+:root {
+  --setu-navy: #0B192C;
+  --setu-navy-hover: #152E4D;
+  --setu-blue: #1B4FD8;
+  --setu-teal: #0D9488;
+  --setu-bg: #F5F7FA;
+}
+
+body {
+  background-color: var(--setu-bg);
+  font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+  color: #0F172A;
+}
+
+h1, h2, h3, h4, .navbar-brand {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.setu-sidebar {
+  width: 256px;
+  min-height: 100vh;
+  background-color: var(--setu-navy);
+  color: #E2E8F0;
+}
+
+.setu-nav-link {
+  color: #CBD5E1;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  display: block;
+}
+
+.setu-nav-link:hover,
+.setu-nav-link.active {
+  background-color: var(--setu-navy-hover);
+  color: #FFFFFF;
+}
+
+.setu-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.75rem;
+}
+
+.btn-setu-primary {
+  background-color: var(--setu-blue);
+  border-color: var(--setu-blue);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.btn-setu-primary:hover {
+  background-color: #163FB0;
+  color: #FFFFFF;
+}
+
+.btn-setu-teal {
+  background-color: var(--setu-teal);
+  border-color: var(--setu-teal);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.btn-setu-teal:hover {
+  background-color: #0B7C72;
+  color: #FFFFFF;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SETU — Government Financial Scheme Recommender & Channel Partner Locator",
+  "description": "AI-assisted government financial scheme discovery, rule-based eligibility checking, RAG scheme assistant, EMI calculator, and Bagalkote district channel partner locator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

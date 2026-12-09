@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block page_heading %}{{ scheme.scheme_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <a href="{{ url_for('schemes') }}" class="small text-decoration-none">&larr; Back to Scheme Directory</a>
+</div>
+
+<div class="setu-card p-4 p-lg-5">
+  <div class="small text-muted mb-1">
+    <span class="font-mono-num">{{ scheme.scheme_code }}</span> · {{ scheme.level }}
+    {% if scheme.state %}({{ scheme.state }}){% endif %} ·
+    <strong>{{ scheme.verification }}</strong> · Last checked {{ scheme.last_checked or 'Not recorded' }}
+  </div>
+  <h1 class="h3 fw-bold mb-1">{{ scheme.scheme_name }}</h1>
+  <div class="small fw-semibold mb-3" style="color: #0D9488;">{{ scheme.agency }}</div>
+
+  {% if scheme.verification == 'Needs Check' %}
+  <div class="alert alert-danger small">
+    <strong>Verification Notice (Needs Check):</strong> This scheme is not confirmed as current. Verify active rules and intake dates on the official links below.
+  </div>
+  {% endif %}
+
+  <p class="mb-4">{{ scheme.description }}</p>
+
+  <div class="row g-3 py-3 border-top border-bottom mb-4 small">
+    <div class="col-md-4"><span class="text-muted d-block">Loan Range</span><strong class="font-mono-num">{{ scheme.min_loan|inr }} – {{ scheme.max_loan|inr }}</strong></div>
+    <div class="col-md-4"><span class="text-muted d-block">Max Family Income</span><strong class="font-mono-num">{{ scheme.max_family_income|inr if scheme.max_family_income else 'No recorded ceiling' }}</strong></div>
+    <div class="col-md-4"><span class="text-muted d-block">Age Requirement</span><strong class="font-mono-num">{{ scheme.min_age or 'N/A' }} – {{ scheme.max_age or 'No upper limit' }}</strong></div>
+    <div class="col-md-6"><span class="text-muted d-block">Interest Rate</span><strong>{{ scheme.interest or 'Not recorded' }}</strong></div>
+    <div class="col-md-6"><span class="text-muted d-block">Repayment Period</span><strong>{{ scheme.repayment or 'Not recorded' }}</strong></div>
+    <div class="col-md-6"><span class="text-muted d-block">Eligible Communities</span>{{ scheme.eligible_categories|join(', ') }}</div>
+    <div class="col-md-6"><span class="text-muted d-block">Categories</span>{{ scheme.scheme_types|join(', ') }}</div>
+  </div>
+
+  <h2 class="h6 fw-bold">Benefits</h2>
+  <ul class="small mb-4">
+    {% for b in scheme.benefits %}<li>{{ b }}</li>{% endfor %}
+  </ul>
+
+  <h2 class="h6 fw-bold">Eligibility Requirements</h2>
+  <ul class="small mb-4">
+    {% for r in scheme.eligibility_requirements %}<li>{{ r }}</li>{% endfor %}
+  </ul>
+
+  <h2 class="h6 fw-bold">Required Documents</h2>
+  <ul class="small mb-4">
+    {% for d in scheme.documents %}<li>{{ d }}</li>{% endfor %}
+  </ul>
+
+  {% if scheme.notes %}
+  <div class="bg-light border rounded p-3 small mb-4">
+    <strong>Notes:</strong> {{ scheme.notes }}
+  </div>
+  {% endif %}
+
+  <h2 class="h6 fw-bold">Official Source Links</h2>
+  <div class="d-flex flex-wrap gap-2">
+    {% for src in scheme.sources %}
+      {% if src.url.startswith(('http://', 'https://')) %}
+        <a href="{{ src.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-setu-primary">{{ src.label }}</a>
+      {% endif %}
+    {% endfor %}
+    <a href="{{ url_for('emi') }}" class="btn btn-sm btn-setu-teal">Calculate EMI</a>
+  </div>
+</div>
+{% endblock %}

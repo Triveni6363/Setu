@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block page_heading %}EMI Calculator{% endblock %}
+
+{% block content %}
+<div class="setu-card p-4 mb-4">
+  <h1 class="h4 fw-bold mb-1">Reducing-Balance EMI Calculator</h1>
+  <p class="small text-muted mb-0">Formula: <span class="font-mono-num">EMI = P × r × (1+r)^n / ((1+r)^n − 1)</span></p>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="setu-card p-4">
+      <div class="mb-3">
+        <label for="emiP" class="form-label small fw-medium">Loan Amount (₹)</label>
+        <input id="emiP" type="number" class="form-control font-mono-num" value="300000" min="10000" step="5000" />
+      </div>
+      <div class="mb-3">
+        <label for="emiR" class="form-label small fw-medium">Annual Interest Rate (%)</label>
+        <input id="emiR" type="number" class="form-control font-mono-num" value="8.5" min="0" max="30" step="0.1" />
+      </div>
+      <div class="mb-3">
+        <label for="emiN" class="form-label small fw-medium">Repayment Period (Months)</label>
+        <input id="emiN" type="number" class="form-control font-mono-num" value="60" min="6" max="240" step="1" />
+      </div>
+      <button type="button" id="calcEmiBtn" class="btn btn-setu-primary w-100">Calculate EMI</button>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="setu-card p-4 mb-3">
+      <div class="small text-muted">Estimated Monthly EMI</div>
+      <div id="outEmi" class="display-6 fw-bold font-mono-num mb-3">₹6,155</div>
+      <div class="row g-3 pt-3 border-top">
+        <div class="col-sm-4"><div class="small text-muted">Principal</div><div id="outP" class="fw-bold font-mono-num">₹3,00,000</div></div>
+        <div class="col-sm-4"><div class="small text-muted">Total Interest</div><div id="outInt" class="fw-bold font-mono-num" style="color: #0D9488;">₹69,298</div></div>
+        <div class="col-sm-4"><div class="small text-muted">Total Repayment</div><div id="outTot" class="fw-bold font-mono-num" style="color: #1B4FD8;">₹3,69,298</div></div>
+      </div>
+    </div>
+    <div class="setu-card p-3 small text-muted">
+      <strong>Estimate Disclaimer:</strong> Actual EMI and interest rates depend on the lending bank, channelizing agency, and active government subsidy guidelines.
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const fmt = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+  function computeEmi() {
+    const P = Math.max(0, Number(document.getElementById('emiP').value) || 0);
+    const annual = Math.max(0, Number(document.getElementById('emiR').value) || 0);
+    const n = Math.max(1, Math.round(Number(document.getElementById('emiN').value) || 1));
+    const r = annual / 12 / 100;
+    const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const total = emi * n;
+    const interest = Math.max(0, total - P);
+    document.getElementById('outEmi').textContent = fmt(emi);
+    document.getElementById('outP').textContent = fmt(P);
+    document.getElementById('outInt').textContent = fmt(interest);
+    document.getElementById('outTot').textContent = fmt(total);
+  }
+  document.getElementById('calcEmiBtn').addEventListener('click', computeEmi);
+  ['emiP', 'emiR', 'emiN'].forEach((id) => document.getElementById(id).addEventListener('input', computeEmi));
+  computeEmi();
+</script>
+{% endblock %}

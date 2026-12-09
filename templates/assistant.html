@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block page_heading %}RAG Scheme Assistant{% endblock %}
+
+{% block content %}
+<div class="setu-card p-4 mb-4">
+  <h1 class="h4 fw-bold mb-1">RAG-Powered Government Scheme Assistant</h1>
+  <p class="small text-muted mb-3">
+    Retrieves stored scheme records from MySQL and generates grounded responses with source references (works with Gemini API or rule-based retrieval fallback).
+  </p>
+  <form method="POST" class="d-flex gap-2">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <input name="question" type="text" class="form-control" placeholder="e.g., Which schemes are suitable for my category? What documents are required?" value="{{ question }}" required />
+    <button type="submit" class="btn btn-setu-primary text-nowrap">Ask Assistant</button>
+  </form>
+</div>
+
+{% if result %}
+<div class="setu-card p-4 mb-4">
+  <div class="small fw-semibold mb-2" style="color: #0D9488;">{{ result.mode }}</div>
+  <div style="white-space: pre-line;" class="small mb-4">{{ result.answer }}</div>
+
+  <h2 class="h6 fw-bold border-top pt-3">Retrieved Scheme References</h2>
+  <div class="row g-2">
+    {% for s in result.sources %}
+      <div class="col-md-6">
+        <div class="border rounded p-3 small bg-light">
+          <a href="{{ url_for('scheme_detail', scheme_code=s.scheme_code) }}" class="fw-bold text-decoration-none text-dark">{{ s.scheme_name }}</a>
+          <div class="text-muted">{{ s.agency }} · {{ s.verification }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}
